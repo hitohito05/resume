@@ -333,11 +333,26 @@ a:hover {
 }
 
 .contacts li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   padding: 0.75rem 1rem;
   transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.contacts li:hover {
+  border-color: var(--accent);
+}
+
+/* Иконки контактов: монохромные, наследуют цвет (акцент), не сдвигают текст */
+.contact-icon {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  color: var(--accent);
 }
 
 /* ===== Боковые вертикальные полосы ===== */
