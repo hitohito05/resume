@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Даниил Куйчик — Визитка</title>
+  <meta name="description" content="Даниил Куйчик — Junior Frontend / Web Developer. HTML/CSS, JavaScript, локальные LLM. Первый публичный проект, собранный с нуля.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Даниил Куйчик — Junior Frontend / Web Developer">
+  <meta property="og:description" content="HTML/CSS, JavaScript, локальные LLM. Ищу junior-позицию или стажировку.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="side-rail side-rail--left" aria-hidden="true">
+    <span class="rail-item">status: learning</span>
+    <span class="rail-item">stack: html css js</span>
+    <span class="rail-item">loc: local-llm</span>
+  </div>
+  <div class="side-rail side-rail--right" aria-hidden="true">
+    <span class="rail-item">mode: junior</span>
+    <span class="rail-item">open to work</span>
+    <span class="rail-item">rx 9070</span>
+  </div>
+
+  <header class="header">
+    <nav class="nav">
+      <a href="#about" class="logo">Даниил&nbsp;Куйчик</a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#about">Обо мне</a></li>
+          <li><a href="#skills">Навыки</a></li>
+          <li><a href="#projects">Проекты</a></li>
+          <li><a href="#contact">Контакты</a></li>
+        </ul>
+        <button id="theme-toggle" class="theme-toggle" title="Переключить тему" aria-label="Переключить тему">
+          <span class="icon-sun">☀️</span>
+          <span class="icon-moon">🌙</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="avatar">ДК</div>
+      <h1>Даниил Куйчик<span class="cursor">_</span></h1>
+      <p class="subtitle">Junior Frontend / Web Developer</p>
+      <a href="#contact" class="btn">Связаться со мной</a>
+    </section>
+
+    <section id="about" class="section">
+      <h2>Обо мне</h2>
+      <p>
+        Начинающий веб-разработчик. Верстаю на HTML/CSS, базово знаю
+        JavaScript. Отдельно разбираюсь с локальными AI-агентами: развернул
+        Qwen на своём железе и использую для генерации кода и автоматизации
+        задач. Этот сайт — первый публичный проект, собранный с нуля без
+        конструкторов. Ищу junior-позицию или стажировку, где смогу быстро
+        расти.
+      </p>
+    </section>
+
+    <section id="skills" class="section">
+      <h2>Навыки</h2>
+      <ul class="skills-list">
+        <li>HTML / CSS</li>
+        <li>JavaScript (базово)</li>
+        <li>Локальные LLM (Qwen, Ollama)</li>
+        <li>Адаптивная верстка</li>
+        <li>Git</li>
+        <li>VS Code</li>
+      </ul>
+    </section>
+
+    <section id="projects" class="section">
+      <h2>Проекты</h2>
+      <div class="projects-grid">
+        <div class="project-card" tabindex="0">
+          <!-- Watermark: HTML5 / JS — «стикер» в левом верхнем углу, обрезан по краям карточки -->
+          <svg class="project-watermark project-watermark--site" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <path d="M50 6 L90 18 L83 80 L50 94 L17 80 L10 18 Z"
+                  fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+            <text x="50" y="62" text-anchor="middle"
+                  font-family="'JetBrains Mono', monospace" font-size="30"
+                  font-weight="700" fill="currentColor">JS</text>
+          </svg>
+          <span class="project-tag">Данный сайт-резюме</span>
+          <div class="project-info">
+            <p>Собран с нуля на HTML/CSS/JS: адаптив, тёмная/светлая тема, HUD-полоски.</p>
+            <a href="https://github.com/username/resume" target="_blank" rel="noopener">Посмотреть код →</a>
+          </div>
+        </div>
+        <div class="project-card" tabindex="0">
+          <!-- Watermark: иконка командной строки «>_» — «стикер» в левом верхнем углу -->
+          <svg class="project-watermark project-watermark--cmd" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <!-- окно терминала -->
+            <rect x="6" y="12" width="88" height="74" rx="6"
+                  fill="none" stroke="currentColor" stroke-width="6"/>
+            <line x1="6" y1="26" x2="94" y2="26" stroke="currentColor" stroke-width="4"/>
+            <rect x="14" y="16.5" width="9" height="3" rx="1.5" fill="currentColor"/>
+            <rect x="27" y="16.5" width="9" height="3" rx="1.5" fill="currentColor"/>
+            <!-- промпт ">_" -->
+            <path d="M18 42 l12 10 -12 10"
+                  fill="none" stroke="currentColor" stroke-width="6"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="38" y="55" width="16" height="6" rx="1.5" fill="currentColor"/>
+          </svg>
+          <span class="project-tag">Локальный AI-агент</span>
+          <div class="project-info">
+            <p>Развернул Qwen на своём железе, настроил окружение, использую Cline для генерации кода и автоматизации задач через Aider.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <h2>Контакты</h2>
+      <ul class="contacts">
+        <li>📧 <a href="mailto:ivan@example.com">ivan@example.com</a></li>
+        <li>📱 <a href="tel:+79001234567">+7 (900) 123-45-67</a></li>
+        <li>💬 <a href="https://t.me/username" target="_blank" rel="noopener">@username</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

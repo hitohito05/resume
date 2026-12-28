@@ -1,0 +1,495 @@
+/* ===== Темы (по умолчанию — тёмная) ===== */
+:root,
+[data-theme="dark"] {
+  --bg: #0f1115;
+  --surface: #1a1d24;
+  --text: #e5e7eb;
+  --text-muted: #9ca3af;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --border: #2a2f3a;
+  --shadow: rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="light"] {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --text: #111827;
+  --text-muted: #6b7280;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --border: #e5e7eb;
+  --shadow: rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Переменные оформления ===== */
+:root {
+  --radius-card: 12px;
+  --radius-tag: 8px;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+}
+
+/* ===== База ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+/* ===== Шапка ===== */
+.header {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 8px var(--shadow);
+  transition: background 0.3s ease;
+}
+
+.nav {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* ===== Кнопка темы ===== */
+.theme-toggle {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  width: 44px;
+  height: 44px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+}
+
+.icon-moon { display: none; }
+[data-theme="dark"] .icon-sun { display: none; }
+[data-theme="dark"] .icon-moon { display: inline; }
+
+/* ===== Hero ===== */
+.hero {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 4rem 1rem 3rem;
+  text-align: center;
+}
+
+.avatar {
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  color: #fff;
+  font-size: 2.2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px var(--shadow);
+}
+
+.hero h1 {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.7rem 1.6rem;
+  border-radius: var(--radius-tag);
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ===== Секции ===== */
+.section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.section h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+  display: inline-block;
+  padding-bottom: 0.2rem;
+}
+
+.section p {
+  color: var(--text-muted);
+  text-align: justify;
+  hyphens: manual;
+}
+
+/* ===== Навыки ===== */
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  list-style: none;
+}
+
+.skills-list li {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-tag);
+  padding: 0.4rem 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    background 0.3s ease, border-color 0.3s ease;
+}
+
+.skills-list li:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px var(--shadow);
+  border-color: var(--accent);
+}
+
+/* ===== Проекты ===== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.project-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 2;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 20px var(--shadow);
+  outline: none;
+}
+
+/* Watermark — «стикер» в левом верхнем углу, появляется только при наведении.
+   Обрезается ровно по краям карточки (overflow: hidden), текст не перекрывает. */
+.project-watermark {
+  position: absolute;
+  top: -18px;
+  left: -18px;
+  width: 130px;
+  height: 130px;
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+  color: var(--text);
+  transform: rotate(-8deg);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.project-card:hover .project-watermark,
+.project-card:focus-within .project-watermark {
+  opacity: 0.07;
+  transform: rotate(-8deg) scale(1.05);
+}
+
+/* Тег по центру карточки — виден в обычном состоянии */
+.project-tag {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-tag);
+  padding: 0.4rem 1rem;
+  text-align: center;
+  transition: opacity 0.3s ease;
+}
+
+.project-card:hover .project-tag,
+.project-card:focus-within .project-tag {
+  opacity: 0;
+}
+
+/* Окошко с текстом — плавно раскрывается поверх карточки */
+.project-info {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.project-info p {
+  font-size: 0.9rem;
+}
+
+.project-card:hover .project-info,
+.project-card:focus-within .project-info {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ===== Контакты (карточки) ===== */
+.contacts {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.contacts li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 0.75rem 1rem;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+/* ===== Боковые вертикальные полосы ===== */
+.side-rail {
+  display: none;
+}
+
+@media (min-width: 1025px) {
+  .side-rail {
+    display: flex;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 48px;
+    z-index: 10;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+
+  .side-rail--left {
+    left: 0;
+    animation: rail-slide-left 0.8s ease-out both;
+  }
+
+  .side-rail--right {
+    right: 0;
+    animation: rail-slide-right 0.8s ease-out both;
+  }
+}
+
+.rail-item {
+  writing-mode: vertical-rl;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.rail-item:hover {
+  color: var(--accent);
+}
+
+@keyframes rail-slide-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes rail-slide-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* ===== Мигающий курсор в hero ===== */
+.cursor {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--accent);
+  animation: cursor-blink 1s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ===== Появление блоков при скролле ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Уважение к prefers-reduced-motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Секции сразу видимы, без анимации появления */
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== Адаптивность ===== */
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    aspect-ratio: auto;
+    min-height: 160px;
+    padding: 1.5rem 0;
+  }
+
+  /* Значок не мешает тексту: чуть меньше, чтобы не задевать строки */
+  .project-watermark {
+    top: -14px;
+    left: -14px;
+    width: 90px;
+    height: 90px;
+  }
+}
+
+/* Мобильные без hover: текст виден сразу, без анимаций приподнимания */
+@media (hover: none) {
+  .project-card {
+    cursor: default;
+  }
+
+  .project-tag {
+    display: none;
+  }
+
+  .project-info {
+    position: static;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .project-card:hover,
+  .project-card:focus-within {
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-links {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+}
