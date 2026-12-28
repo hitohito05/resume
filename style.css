@@ -39,6 +39,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Якоря (#about и т.д.) не уезжают под фиксированную шапку */
+  scroll-padding-top: 4.5rem;
 }
 
 body {
@@ -63,6 +65,7 @@ a:hover {
 .header {
   position: sticky;
   top: 0;
+  z-index: 100;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   box-shadow: 0 2px 8px var(--shadow);
@@ -324,6 +327,28 @@ a:hover {
   pointer-events: auto;
 }
 
+/* Раскрытое состояние по тапу (класс добавляет script.js на тач-устройствах).
+   На десктопе класс не выставляется — там работает :hover. */
+.project-card.is-open {
+  transform: none;
+  border-color: var(--accent);
+}
+
+.project-card.is-open .project-tag {
+  opacity: 0;
+}
+
+.project-card.is-open .project-info {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.project-card.is-open .project-watermark {
+  opacity: 0.07;
+  transform: rotate(-8deg) scale(1.05);
+}
+
 /* ===== Контакты (карточки) ===== */
 .contacts {
   list-style: none;
@@ -476,26 +501,22 @@ a:hover {
   }
 }
 
-/* Мобильные без hover: текст виден сразу, без анимаций приподнимания */
+/* Мобильные без hover: раскрытие по тапу через класс .is-open (см. script.js),
+   :hover не используется, анимации приподнимания отключены */
 @media (hover: none) {
   .project-card {
     cursor: default;
   }
 
-  .project-tag {
-    display: none;
-  }
-
-  .project-info {
-    position: static;
-    opacity: 1;
-    transform: none;
-    pointer-events: auto;
-  }
-
   .project-card:hover,
   .project-card:focus-within {
     transform: none;
+  }
+
+  /* Чтобы текст карточки не обрезался в раскрытом состоянии */
+  .project-card.is-open {
+    min-height: 240px;
+    transition: min-height 0.3s ease, border-color 0.3s ease;
   }
 }
 

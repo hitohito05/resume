@@ -20,6 +20,45 @@
   });
 })();
 
+// Раскрытие карточек проектов по тапу на тач-устройствах (:hover там не работает)
+(function () {
+  const cards = document.querySelectorAll(".project-card");
+  if (!cards.length) return;
+
+  // Класс .is-open переключает раскрытое состояние (стили — в style.css)
+  function handleTap(event) {
+    // Клики по ссылкам внутри карточки («Посмотреть код →») не перехватываем
+    if (event.target.closest("a")) return;
+    event.currentTarget.classList.toggle("is-open");
+  }
+
+  function bind() {
+    cards.forEach(function (card) {
+      card.addEventListener("click", handleTap);
+    });
+  }
+
+  // Класс .is-open выставляем только на тач-устройствах, чтобы не мешать :hover на десктопе
+  const touchQuery = window.matchMedia("(hover: none)");
+
+  function applyMode() {
+    if (touchQuery.matches) {
+      bind();
+    } else {
+      cards.forEach(function (card) {
+        card.classList.remove("is-open");
+      });
+    }
+  }
+
+  // Реагируем на смену типа устройства (например, подключили мышь к планшету)
+  if (typeof touchQuery.addEventListener === "function") {
+    touchQuery.addEventListener("change", applyMode);
+  }
+
+  applyMode();
+})();
+
 // Плавное появление секций при скролле (fade-in + translateY)
 (function () {
   const sections = document.querySelectorAll("main .section");
